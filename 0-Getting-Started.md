@@ -1,5 +1,5 @@
 ### TODO
-* Create a Kaomi Process
+* [Create a Kaomi Process](https://github.com/carlubian/Kaomi/wiki/1:-Create-a-Kaomi-Process)
 * Deploy a Kaomi Server
 * Connect to a Kaomi Server
 * Deploy a Process to a Server
