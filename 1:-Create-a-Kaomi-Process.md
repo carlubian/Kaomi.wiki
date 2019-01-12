@@ -59,3 +59,29 @@ A Kaomi Process can depend on any .NET Core 3 compatible library, but bear in mi
 Thus, it's best if processes depend on a small number of libraries only.
 
 Processes can also use configuration files, provided they are deployed before attempting to access them.
+
+### Injecting Kaomi Plugins
+Kaomi processes can use the so-called Kaomi Plugins to enable special functionality. For more information, see a page that doesn't exist yet.
+
+An example of that is ServerConsoleOutput, that sends messages to the Kaomi Server Kestrel window, useful for debugging purposes.
+
+To inject a plugin, call the <strong>Request</strong> method in the initialization:
+
+```csharp
+public class CustomProcess : OneTimeProcess
+{
+    private ServerConsoleOutput ServerConsole;
+
+    public override void OnInitialize()
+    {
+        ServerConsole = Request<ServerConsoleOutput>();
+    }
+
+    public override void DoWork()
+    {
+        ServerConsole.WriteLine("Process is executing...");
+    }
+
+    ...
+}
+```
