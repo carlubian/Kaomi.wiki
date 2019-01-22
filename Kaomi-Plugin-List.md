@@ -6,7 +6,26 @@ These are the currently available Kaomi Plugins, along with a brief description 
 ### ServerConsoleOutput
 This plugin exposes the Kestrel console to Kaomi Processes.
 
-TODO Code snippet
+```csharp
+public class CustomProcess : KaomiProcess
+{
+    private ServerConsoleOutput ServerConsole;
+
+    public override void OnInitialize()
+    {
+        // Inject the plugin
+        ServerConsole = Request<ServerConsoleOutput>();
+    }
+
+    public override void OnIteration()
+    {
+        // Use the plugin
+        ServerConsole.WriteLine("Message to Kestrel window.")
+    }
+
+    . . .
+}
+```
 
 ### ConfigFileManager
 This plugin allows Kaomi Processes to read and write settings to a local configuration file.
