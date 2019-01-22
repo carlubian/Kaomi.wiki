@@ -5,3 +5,7 @@
 * [Deploy a Process to a Server](https://github.com/carlubian/Kaomi/wiki/4:-Deploy-a-Process-to-a-Server)
 * Start a Process in a Server
 * Get results from a Process
+
+<hr/>
+
+* [Kaomi Plugin List](https://github.com/carlubian/Kaomi/wiki/Kaomi-Plugin-List)
