@@ -20,7 +20,12 @@ public class CustomProcess : KaomiProcess
     public override void OnIteration()
     {
         // Use the plugin
-        ServerConsole.WriteLine("Message to Kestrel window.")
+        ServerConsole.WriteLine("Message to Kestrel window.");
+        // The OutputKind parameter changes the color of the message
+        // If missing, it takes light blue as a default
+        ServerConsole.WriteLine("This text will be light blue.", OutputKind.Info);
+        ServerConsole.WriteLine("This text will be yellow.", OutputKind.Warning);
+        ServerConsole.WriteLine("This text will be red.", OutputKind.Error);    
     }
 
     . . .
@@ -30,8 +35,29 @@ public class CustomProcess : KaomiProcess
 ### ConfigFileManager
 This plugin allows Kaomi Processes to read and write settings to a local configuration file.
 
-Each process will use a different file, named after the assembly context it's contained in. For example, the processes DoWorkAlpha and DoWorkBeta loaded from DoWork.dll will use DoWorkAlpha.xml and DoWorkBeta.xml 
+Each assembly will use a different file, named after the itself. For example, the process DoWork loaded from DoWork.dll will use DoWork.xml. 
 
-TODO check if this is true.
+If more than one process is instanced from the same assembly, they will all use the same file. For example, the processes DoWorkAlpha and DoWorkBeta loaded from DoWork.dll will both use DoWork.xml.
 
-TODO Code snippet
+```csharp
+public class ConfigClass : OneTimeProcess
+{
+    private ConfigFileManager Config;
+
+    public override void OnInitialize()
+    {
+        Config = Request<ConfigFileManager>();
+    }
+
+    public override void DoWork()
+    {
+        // Read a setting
+        string message = Config.Read("Message");
+        
+        // Write a setting
+        Config.Write("SecretApiKey", "H3lloK1tty");
+    }
+
+    . . .
+}
+```
