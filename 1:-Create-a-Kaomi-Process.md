@@ -2,7 +2,7 @@ A Kaomi Process is a class library that can be instanced and executed by the Kao
 
 ### Requirements for a Kaomi Process
 * The class containing process code must extend the abstract class KaomiProcess (if it's meant to be a continuous process) or OneTimeProcess (if it's meant to be a one-time process).
-* It shouldn't define any constructors. If it does, one of the constructors must be public and have no parameters.
+* It shouldn't define any constructors. If it does, one of the constructors must be public and have no parameters. Even though such a constructor would be invoked, all initialization should be done in the OnInitialize() method instead.
 
 ### Process template
 ```csharp
@@ -56,12 +56,12 @@ public class CustomProcess : Kaomi.Core.Model.KaomiProcess
 ### Dependencies and configuration files
 A Kaomi Process can depend on any .NET Core 3 compatible library, but bear in mind that the library, as well as its entire dependency graph, will have to be deployed alongside the Kaomi Process (either inside a zip file or by pulling each file separately).
 
-Thus, it's best if processes depend on a small number of libraries only.
+Thus, it's best if processes depend on a small number of libraries only. Some commonly used functionality is exposed to processes as Kaomi Plugins. Such plugins can be used without increasing the dependency count of a process.
 
 Processes can also use configuration files, provided they are deployed before attempting to access them.
 
 ### Injecting Kaomi Plugins
-Kaomi processes can use the so-called Kaomi Plugins to enable special functionality. For more information, see a page that doesn't exist yet.
+Kaomi processes can use the so-called Kaomi Plugins to enable special functionality. For more information, see the [Kaomi Plugin List](https://github.com/carlubian/Kaomi/wiki/Kaomi-Plugin-List) page.
 
 An example of that is ServerConsoleOutput, that sends messages to the Kaomi Server Kestrel window, useful for debugging purposes.
 
