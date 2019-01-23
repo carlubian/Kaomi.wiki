@@ -2,7 +2,9 @@ A Kaomi Process is a class library that can be instanced and executed by the Kao
 
 ### Requirements for a Kaomi Process
 * The class containing process code must extend the abstract class KaomiProcess (if it's meant to be a continuous process) or OneTimeProcess (if it's meant to be a one-time process).
-* It shouldn't define any constructors. If it does, one of the constructors must be public and have no parameters. Even though such a constructor would be invoked, all initialization should be done in the OnInitialize() method instead.
+* It shouldn't define any constructors. If it does, one of the constructors must be public and have no parameters. 
+
+Note that Kaomi Processes don't require a specific entry point, like a Main method. Even though a parameterless constructor will be invoked if present, all initialization should be done in the OnInitialize() method instead.
 
 ### Process template
 ```csharp
