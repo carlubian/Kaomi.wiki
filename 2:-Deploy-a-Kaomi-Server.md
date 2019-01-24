@@ -4,7 +4,7 @@ For now, publish Kaomi.WebAPI from within Visual Studio. In the future, a fancie
 ### Set up a remote machine
 Manually place the server files on a remote machine, inside a directory that doesn't require special write permissions. Usually the Program Files directory has such requirements, so deploy the files to the desktop or documents folder, for example.
 
-TODO There will be an explanation here about how to configure the firewall to allow for non-local access.
+Next, configure the firewall to allow inbound TCP connections on port 5000. Maybe at some point in the future the port will be configurable.
 
 ### Test the server deployment
 Run the Kaomi.WebAPI.exe file. A console window should appear, with some colorful messages. Hopefully none of them is red. (This is all temporary content).
