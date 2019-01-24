@@ -58,7 +58,9 @@ public class CustomProcess : Kaomi.Core.Model.KaomiProcess
 ### Dependencies and configuration files
 A Kaomi Process can depend on any .NET Core 3 compatible library, but bear in mind that the library, as well as its entire dependency graph, will have to be deployed alongside the Kaomi Process (either inside a zip file or by pulling each file separately).
 
-Thus, it's best if processes depend on a small number of libraries only. Some commonly used functionality is exposed to processes as Kaomi Plugins. Such plugins can be used without increasing the dependency count of a process.
+In addition, all processes share the same directory, so different versions of the same dependency could be overwritten by two or more processes.
+
+Thus, it's best if processes depend on a small number of libraries only. Some commonly used functionality is exposed to processes as Kaomi Plugins. Such plugins can be used without increasing the dependency count of a process. Furthermore, only one version of each plugin will be used at any given time.
 
 Processes can also use configuration files, provided they are deployed before attempting to access them.
 
