@@ -4,7 +4,7 @@
 * Connect to a Kaomi Server
 * [Deploy a Process to a Server](https://github.com/carlubian/Kaomi/wiki/4:-Deploy-a-Process-to-a-Server)
 * Start a Process in a Server
-* Get results from a Process
+* [Get results from a Process](https://github.com/carlubian/Kaomi/wiki/6:-Get-results-from-a-Process)
 
 <hr/>
 
