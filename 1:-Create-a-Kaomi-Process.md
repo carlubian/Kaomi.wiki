@@ -6,6 +6,17 @@ A Kaomi Process is a class library that can be instanced and executed by the Kao
 
 Note that Kaomi Processes don't require a specific entry point, like a Main method. Even though a parameterless constructor will be invoked if present, all initialization should be done in the OnInitialize() method instead.
 
+## Kaomi Process lifecycle
+This diagram represents how processes behave within Kaomi:
+
+![Process lifecycle is supposed to go here...](https://i.imgur.com/yLWlGoj.png)
+
+* <strong>Initialize</strong>: Invoked once when Kaomi loads the process into memory. Processes can use this step to load configuration files, connect to a database or acquire resources.
+* <strong>Execute interation</strong>: Invoked on every iteration. Processes are supposed to use this step to execute a cycle of workload using the acquired resources.
+* <strong>Process user messages</strong>: Invoked on every iteration if there are pending messages. If the process can respond to user commands, it should do so here. Any message can be received, so processes should not assume a particular format will arrive.
+* <strong>Wait interval</strong>: Invoked after every iteration if the process is not one-time. Longer intervals can be broken down into several smaller intervals to respond to user messages in a timely fashion.
+* <strong>Finalize</strong>: Invoked once when Kaomi unloads the process from memory. Processes can use this step to dispose resources or close connections and files.
+
 ### Process template
 ```csharp
 public class CustomProcess : Kaomi.Core.Model.KaomiProcess
@@ -67,23 +78,23 @@ Processes can also use configuration files, provided they are deployed before at
 ### Injecting Kaomi Plugins
 Kaomi processes can use the so-called Kaomi Plugins to enable special functionality. For more information, see the [Kaomi Plugin List](https://github.com/carlubian/Kaomi/wiki/Kaomi-Plugin-List) page.
 
-An example of that is ServerConsoleOutput, that sends messages to the Kaomi Server Kestrel window, useful for debugging purposes.
+An example of that is KaomiPluginConsole, that sends messages to the Server Kestrel window, useful for debugging purposes.
 
 To inject a plugin, call the <strong>Request</strong> method in the initialization:
 
 ```csharp
 public class CustomProcess : OneTimeProcess
 {
-    private ServerConsoleOutput ServerConsole;
+    private KaomiPluginConsole Console;
 
     public override void OnInitialize()
     {
-        ServerConsole = Request<ServerConsoleOutput>();
+        Console = Request<KaomiPluginConsole>();
     }
 
     public override void DoWork()
     {
-        ServerConsole.WriteLine("Process is executing...");
+        Console.WriteLine("Process is executing...");
     }
 
     ...
