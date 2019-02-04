@@ -1,10 +1,12 @@
-A Kaomi Process is a class library that can be instanced and executed by the Kaomi Task Host. Targeting .NET Core 3 allows a process to do almost anything.
+A Kaomi Process is a C# class that can be instanced and executed by the Kaomi Task Host. Targeting .NET Core 3 allows a process to do almost anything.
 
 ### Requirements for a Kaomi Process
 * The class containing process code must extend the abstract class KaomiProcess (if it's meant to be a continuous process) or OneTimeProcess (if it's meant to be a one-time process).
 * It shouldn't define any constructors. If it does, one of the constructors must be public and have no parameters. 
 
 Note that Kaomi Processes don't require a specific entry point, like a Main method. Even though a parameterless constructor will be invoked if present, all initialization should be done in the OnInitialize() method instead.
+
+However, to assist in development or testing, the C# project containing a Kaomi Process can have any number of entry points, like a console Main() method or unit testing attributes.
 
 ## Kaomi Process lifecycle
 This diagram represents how processes behave within Kaomi:
